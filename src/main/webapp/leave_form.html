@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Request Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-title {
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .date-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .required-indicator {
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e8ed;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .date-group {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .form-title {
+                font-size: 24px;
+            }
+        }
+
+        /* Animation for form appearance */
+        .form-container {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Input validation styling */
+        .form-input:invalid, .form-textarea:invalid {
+            border-color: #e74c3c;
+        }
+
+        .form-input:valid, .form-textarea:valid {
+            border-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1 class="form-title">Leave Request</h1>
+            <h4 class="form-subtitle">Practical Assignment 1: Isheanesu Musengi N02217648E</h4>
+            <p class="form-subtitle">Please complete all required fields</p>
+        </div>
+
+        <form action="LeaveServlet" method="post">
+            <div class="form-group">
+                <label for="name" class="form-label">
+                    Full Name<span class="required-indicator">*</span>
+                </label>
+                <input type="text" 
+                       id="name" 
+                       name="name" 
+                       class="form-input" 
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="date-group">
+                <div class="form-group">
+                    <label for="startDate" class="form-label">
+                        Start Date<span class="required-indicator">*</span>
+                    </label>
+                    <input type="date" 
+                           id="startDate" 
+                           name="startDate" 
+                           class="form-input" 
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="endDate" class="form-label">
+                        End Date<span class="required-indicator">*</span>
+                    </label>
+                    <input type="date" 
+                           id="endDate" 
+                           name="endDate" 
+                           class="form-input" 
+                           required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="reason" class="form-label">
+                    Reason for Leave<span class="required-indicator">*</span>
+                </label>
+                <textarea id="reason" 
+                          name="reason" 
+                          class="form-textarea" 
+                          placeholder="Please provide details about your leave request..."
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Request
+            </button>
+        </form>
+
+        <div class="form-footer">
+            <p>All fields marked with <span class="required-indicator">*</span> are required</p>
+        </div>
+    </div>
+</body>
+</html>
