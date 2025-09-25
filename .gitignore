@@ -1,0 +1,21 @@
+# Compiled class files
+*.class
+build/
+target/
+
+# Eclipse files
+.metadata
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
